@@ -315,6 +315,48 @@
 
     }; // end ssMoveTo
 
+      /* Slick Slider
+    * ------------------------------------------------------ */
+    const ssSlickSlider = function() {
+
+        const $animateEl = $('.animate-this');
+        const $heroSlider = $('.s-hero__slider');
+
+        $heroSlider.on('init', function(event, slick){
+            setTimeout(function() {
+                $animateEl.first().addClass('animated');
+            }, 500);
+        });
+
+        $heroSlider.slick({
+            arrows: false,
+            dots: true,
+            speed: 1000,
+            fade: true,
+            cssEase: 'linear',
+            autoplay: true,
+            autoplaySpeed: 3000,
+            pauseOnHover: false
+        });
+
+        $heroSlider.on('beforeChange', function(event, slick, currentSlide){
+            $animateEl.removeClass('animated');
+        });    
+        $heroSlider.on('afterChange', function(event, slick, currentSlide){
+            $animateEl.addClass('animated');
+        });
+
+        $('.s-hero__arrow-prev').on('click', function() {
+            $heroSlider.slick('slickPrev');
+        });
+
+        $('.s-hero__arrow-next').on('click', function() {
+            $heroSlider.slick('slickNext');
+        });
+
+    }; // end ssSlickSlider
+
+
 
    /* Initialize
     * ------------------------------------------------------ */
@@ -329,6 +371,8 @@
         ssAlertBoxes();
         ssBackToTop();
         ssMoveTo();
+                ssSlickSlider();
+
 
     })();
 
@@ -352,3 +396,5 @@
   window.addEventListener("load", initSwiper);
 
 })(document.documentElement);
+
+
