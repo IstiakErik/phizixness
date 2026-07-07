@@ -82,7 +82,7 @@
 :root {
     --font-1    : "Inter", sans-serif;
     --font-2    : "Castoro", serif;
-
+color-scheme: light;
     /* monospace
     */
     --font-mono : Consolas, "Andale Mono", Courier, "Courier New", monospace;
