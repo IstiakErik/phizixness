@@ -96,7 +96,24 @@
 
     }; // end ssMobileMenu
 
+/* announcement
+ * ------------------------------------------------------ */
+const ssAnnouncement = function() {
 
+    const modal = document.querySelector('#announcement');
+    const closeBtn = document.querySelector('.close-btn');
+
+    if (!(modal && closeBtn)) return;
+
+    setTimeout(function() {
+        modal.classList.remove('hidden');
+    }, 5000);
+
+    closeBtn.addEventListener('click', function() {
+        modal.classList.add('hidden');
+    });
+
+}; // end ssAnnouncement
     /* search
     * ------------------------------------------------------ */
     const ssSearch = function() {
@@ -360,22 +377,21 @@
 
    /* Initialize
     * ------------------------------------------------------ */
-    (function ssInit() {
+(function ssInit() {
 
-        ssPreloader();
-        ssMobileMenu();
-        ssSearch();
-        ssMasonry();
-        ssAnimateBricks();
-        ssSwiper();
-        ssAlertBoxes();
-        ssBackToTop();
-        ssMoveTo();
-                ssSlickSlider();
+    ssPreloader();
+    ssMobileMenu();
+    ssSearch();
+    ssMasonry();
+    ssAnimateBricks();
+    ssSwiper();
+    ssAlertBoxes();
+    ssBackToTop();
+    ssMoveTo();
+    ssSlickSlider();
+    ssAnnouncement();   // <-- Add this
 
-
-    })();
-
+})();
       /**
    * Init swiper sliders
    */
